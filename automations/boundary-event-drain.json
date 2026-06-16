@@ -1,0 +1,7 @@
+{
+  "name": "Boundary event drain",
+  "description": "Drains Boundary completion hook events from ~/.boundary/events/pending and sends private Teams DMs with report summaries. Silent when no events exist.",
+  "schedule": "every 5 minutes",
+  "model": "gpt-5.4-mini",
+  "prompt": "Boundary event drain. This is a scheduled automation. Do NOT call m_remember. Do not answer conversationally unless all pending events have been processed or there is a real blocker.\n\nMANDATORY TOOL-FIRST WORKFLOW:\n\n1. Your first action MUST be a bash tool call (use 'python' on Windows, the shebang on macOS/Linux):\n\n```bash\npython ~/.boundary/bin/scan_scout_events.py\n```\n\n2. Parse the JSON array from stdout. Each item has `event_path` and `message`.\n\n3. If the array is empty, stop silently with no Teams message.\n\n4. For each item in the array, call `m_send_teams_message` with `message` exactly as produced by the script.\n\n5. After each send succeeds, call bash to move that item from pending to sent:\n\n```bash\nmkdir -p ~/.boundary/events/sent && mv '<event_path>' ~/.boundary/events/sent/\n```\n\n   On Windows PowerShell, equivalent:\n```powershell\nNew-Item -ItemType Directory -Force $HOME\\.boundary\\events\\sent | Out-Null; Move-Item '<event_path>' $HOME\\.boundary\\events\\sent\\\n```\n\n6. If `m_send_teams_message` fails, leave the event in pending so the next run retries.\n\nPrivacy/safety:\n- Send only to the user's own Teams DM (self-chat).\n- Never read or include full transcript content.\n- Never post to channels or email.\n- Never call m_remember."
+}

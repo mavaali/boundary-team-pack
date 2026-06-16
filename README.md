@@ -16,8 +16,10 @@ A drop-in package that installs [Boundary](https://github.com/mavaali/boundary) 
 - Python 3.10+
 - macOS or Windows (Linux: CLI works, but headless scheduling does not)
 - Microsoft Scout installed and signed in
-- An `OPENAI_API_KEY` (or equivalent — see Boundary docs) in your environment
+- `gh` CLI signed in (`gh auth login`) — Boundary uses your GitHub Copilot token by default, no extra API keys needed
 - Teams relay enabled in Scout (only if you want event-drain DMs)
+
+> Optional: if you want to run Boundary against `--client together` or `--client anthropic` instead of GitHub Copilot, set the corresponding `TOGETHER_API_KEY` / `ANTHROPIC_API_KEY` env var.
 
 ## Install
 
